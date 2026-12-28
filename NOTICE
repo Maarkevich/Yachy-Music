@@ -1,0 +1,41 @@
+Yachy Music
+===========
+
+Yachy Music is an independent open-source Android music player with Yandex Music
+integration, forked from Mochy Music.
+
+Not affiliated with or endorsed by Yandex.
+
+License
+-------
+Yachy Music is licensed under the GNU General Public License v3.0 (GPL-3.0).
+See the LICENSE file in the root of this repository for the full text.
+
+Upstream Projects and Credits
+-----------------------------
+- Mochy Music by realidkroo (https://github.com/realidkroo/Mochy-Music) — GPL-3.0
+  Yachy Music is built directly as a fork of Mochy Music and preserves its BYOS
+  modular architecture, Media3 playback engine, UI design, and security sandbox.
+- ViviMusic by vivizzz007 (https://github.com/vivizzz007/vivi-music) — GPL-3.0
+  Upstream base of Mochy Music.
+- Metrolist by Mostafa Alagamy / MetrolistGroup (https://github.com/MetrolistGroup/Metrolist) — GPL-3.0
+  Foundational music player framework.
+- InnerTubeX by MetrolistGroup (https://github.com/MetrolistGroup/innertubex)
+- ArchiveTune by Rukamori (https://github.com/rukamori/ArchiveTune)
+- Monochrome Music (https://github.com/monochrome-music/monochrome)
+- AutoEq by Jaakko Pasanen (https://autoeq.app)
+- Kurl by John Shields (https://github.com/johnshields/kurl)
+- Redomi by acszo (https://github.com/acszo/Redomi)
+- SimpMusic, LRCLib, LyricsPlus, Better Lyrics API, Unison Lyrics
+- JamesDSP by James Fung / JDSP4Linux by Tim Schneeberger / Tryptify by tryptz
+
+Yandex Music API Reference
+--------------------------
+Protocol documentation and endpoint behavior for the clean-room Kotlin module
+`modules/yandexmusic/` were verified against the public open-source reference:
+- yandex-music-api by MarshalX (https://github.com/MarshalX/yandex-music-api, LGPL-3.0)
+  and https://yandex-music.readthedocs.io/
+- Official Yandex OAuth 2.0 Device Flow documentation (https://yandex.ru/dev/id/doc/)
+
+All third-party notices bundled in `app/src/main/assets/licenses/third_party_notices.txt`
+remain intact and apply in full.

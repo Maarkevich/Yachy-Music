@@ -195,6 +195,11 @@ val NavidromeSyncHistoryKey = booleanPreferencesKey("navidromeSyncHistory")
 val NavidromeSyncLikesKey = booleanPreferencesKey("navidromeSyncLikes")
 val NavidromeSyncPlaylistsKey = booleanPreferencesKey("navidromeSyncPlaylists")
 val LastNavidromeSyncKey = longPreferencesKey("lastNavidromeSync")
+val YandexMusicAutoSyncKey = booleanPreferencesKey("yandexMusicAutoSync")
+val YandexMusicSyncHistoryKey = booleanPreferencesKey("yandexMusicSyncHistory")
+val YandexMusicSyncLikesKey = booleanPreferencesKey("yandexMusicSyncLikes")
+val YandexMusicSyncPlaylistsKey = booleanPreferencesKey("yandexMusicSyncPlaylists")
+val LastYandexMusicSyncKey = longPreferencesKey("lastYandexMusicSync")
 // asked once, at the first sign in to a service that syncs the library: true keeps songs other platforms brought in from going to it, missing means it hasn't asked yet
 fun keepOtherImportsOutKey(serviceId: String) = booleanPreferencesKey("keepOtherImportsOut_$serviceId")
 

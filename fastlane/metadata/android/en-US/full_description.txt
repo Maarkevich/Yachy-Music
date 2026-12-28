@@ -1,17 +1,15 @@
-A Material 3 YouTube Music client for Android
+Yachy Music is a free, open-source Material 3 music player for Android with native Yandex Music integration, based on Mochy Music by realidkroo (https://github.com/realidkroo/mochy-music).
+
+Not affiliated with or endorsed by Yandex. Requires your own Yandex ID account and an active Yandex Plus subscription for full Yandex Music playback.
 
 <br><b>Features:</b>
 
-- Play songs from YT/YT Music without ads
-- Background playback
-- Search songs, videos, albums, and playlists from YouTube Music
-- Library management
-- Cache and download songs for offline playback
-- Synchronized lyrics
-- Skip silence
-- Audio normalization
-- Dynamic theme
-- Localization
-- Android Auto support
-- Personalized quick picks
-- Material 3
+- Yandex Music integration via Yandex ID OAuth 2.0 Device Flow (no password stored)
+- Yandex Music search, library (likes, playlists, albums, artists), "My Wave" (Rotor), and synchronized lyrics
+- Streaming playback through Mochy's shared Media3 / ExoPlayer engine and Audio Lab effects
+- All original Mochy Music features: modular BYOS sources, background playback, synced lyrics, dynamic theme, Android Auto, and Material 3 UI
+- Completely free and open source under GNU GPL-3.0 (no ads, no paywalls)
+
+<br><b>Credits:</b>
+
+- Derived from Mochy Music (https://github.com/realidkroo/mochy-music), originally forked from ViviMusic and Metrolist.

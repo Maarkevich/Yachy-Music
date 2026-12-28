@@ -3644,11 +3644,40 @@ class MusicService :
     }
 
     private var previousMediaItemIndex = C.INDEX_UNSET
+    private var lastYandexTrackId: String? = null
+    private var lastYandexStartedAtMs: Long = 0L
+    private var lastYandexDurationSec: Double = 0.0
 
     override fun onMediaItemTransition(
         mediaItem: MediaItem?,
         reason: Int,
     ) {
+        val prevYandexId = lastYandexTrackId
+        if (prevYandexId != null && lastYandexStartedAtMs > 0L) {
+            val playedSec = ((android.os.SystemClock.elapsedRealtime() - lastYandexStartedAtMs).coerceAtLeast(0L)) / 1000.0
+            val event = if (reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO) {
+                com.mochyy.mochymusic.module.yandexmusic.YandexPlaybackEvent.FINISHED
+            } else {
+                com.mochyy.mochymusic.module.yandexmusic.YandexPlaybackEvent.SKIPPED
+            }
+            (sourceModules.module(com.mochyy.mochymusic.module.ServiceIds.YANDEX_MUSIC)
+                as? com.mochyy.mochymusic.module.yandexmusic.YandexMusicModule)
+                ?.reportPlaybackAsync(prevYandexId, event, playedSec, lastYandexDurationSec)
+        }
+        val nextId = mediaItem?.mediaId
+        if (nextId != null && (nextId.startsWith("svc:${com.mochyy.mochymusic.module.ServiceIds.YANDEX_MUSIC}:") ||
+                resolvedSourceIds[nextId] == com.mochyy.mochymusic.module.ServiceIds.YANDEX_MUSIC)
+        ) {
+            lastYandexTrackId = nextId
+            lastYandexStartedAtMs = android.os.SystemClock.elapsedRealtime()
+            lastYandexDurationSec = (mediaItem.metadata?.duration?.takeIf { it > 0 } ?: 0).toDouble()
+            (sourceModules.module(com.mochyy.mochymusic.module.ServiceIds.YANDEX_MUSIC)
+                as? com.mochyy.mochymusic.module.yandexmusic.YandexMusicModule)
+                ?.reportPlaybackAsync(nextId, com.mochyy.mochymusic.module.yandexmusic.YandexPlaybackEvent.STARTED)
+        } else {
+            lastYandexTrackId = null
+            lastYandexStartedAtMs = 0L
+        }
         clearStreamFailure()
         // A delayed retry must never seek or restart the next item.
         retryJob?.cancel()
@@ -6230,8 +6259,15 @@ class MusicService :
             // the picked provider doesn't have it any more: the usual order takes over
             forcedRoutes.remove(mediaId)
         }
-        if (mediaId.startsWith(com.mochyy.mochymusic.modules.web.ProviderCatalog.prefix)) {
-            val route = trackQueryOf(mediaId)?.let { sourceModules.exact(mediaId, it) }
+        if (mediaId.startsWith(com.mochyy.mochymusic.modules.web.ProviderCatalog.prefix) ||
+            mediaId.startsWith("svc:${com.mochyy.mochymusic.module.ServiceIds.YANDEX_MUSIC}:")
+        ) {
+            val query = trackQueryOf(mediaId) ?: com.mochyy.mochymusic.module.TrackQuery(
+                title = "",
+                artists = emptyList(),
+                videoId = mediaId,
+            )
+            val route = sourceModules.exact(mediaId, query)
                 ?: throw com.mochyy.mochymusic.playback.custom.NoProviderException(getString(R.string.s3_stream_unavailable_selected))
             return moduleStream(mediaId, route.module, route.stream)
         }
@@ -6296,6 +6332,7 @@ class MusicService :
         val variant = listOf(stream.matched.id, stream.codec, stream.sampleRateHz, stream.qualityLabel).hashCode()
         val cacheKey = "$ModuleCacheKeyPrefix$providerId|$variant|$mediaId"
         val restricted = com.mochyy.mochymusic.modules.security.ModuleTraffic.restricted(providerId) ||
+            providerId == com.mochyy.mochymusic.module.ServiceIds.YANDEX_MUSIC ||
             providerId == com.mochyy.mochymusic.module.monochrome.MonochromeModule.Id ||
             providerId == com.mochyy.mochymusic.module.jiosaavn.JioSaavnModule.Id
         if (!restricted) moduleStreamHeaders[cacheKey] = stream.headers

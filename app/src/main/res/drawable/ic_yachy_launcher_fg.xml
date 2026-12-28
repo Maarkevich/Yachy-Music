@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original Yachy Music adaptive launcher foreground: stylized Y + soundwave play emblem -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Subtle outer ring -->
+    <path
+        android:pathData="M54,22 A32,32 0 1,1 53.99,22 Z"
+        android:fillColor="#241F33"
+        android:strokeColor="#FFB800"
+        android:strokeWidth="2.5" />
+    <!-- Stylized Y monogram with acoustic wave arms -->
+    <path
+        android:pathData="M38,37 L54,56 L70,37 M54,56 L54,74"
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="6.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- Warm amber sound dot accents -->
+    <path
+        android:pathData="M34,54 A3.5,3.5 0 1,1 33.99,54 Z"
+        android:fillColor="#FFB800" />
+    <path
+        android:pathData="M74,54 A3.5,3.5 0 1,1 73.99,54 Z"
+        android:fillColor="#FFB800" />
+</vector>

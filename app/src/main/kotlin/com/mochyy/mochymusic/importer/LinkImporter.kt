@@ -32,6 +32,7 @@ enum class LinkSource(val label: String, val example: String) {
     DEEZER("Deezer", "https://www.deezer.com/playlist/…"),
     YOUTUBE("YouTube Music", "https://music.youtube.com/playlist?list=…"),
     SOUNDCLOUD("SoundCloud", "https://soundcloud.com/…/sets/…"),
+    YANDEX_MUSIC("Yandex Music", "https://music.yandex.ru/users/…/playlists/…"),
 }
 
 class LinkImportException(message: String) : Exception(message)
@@ -101,6 +102,7 @@ object LinkImporter {
             "tidal.com" in text -> LinkSource.TIDAL
             "deezer" in text || "dzr.page.link" in text -> LinkSource.DEEZER
             "soundcloud.com" in text -> LinkSource.SOUNDCLOUD
+            "music.yandex." in text -> LinkSource.YANDEX_MUSIC
             "youtube.com" in text || "youtu.be" in text -> LinkSource.YOUTUBE
             else -> null
         }
@@ -116,6 +118,10 @@ object LinkImporter {
             LinkSource.DEEZER -> fetchDeezer(resolved)
             LinkSource.YOUTUBE -> fetchYouTube(resolved)
             LinkSource.SOUNDCLOUD -> SoundCloudLink.fetch(resolved)
+            LinkSource.YANDEX_MUSIC -> ServiceIntegrationBackend.resolveLink(ServiceIds.YANDEX_MUSIC, resolved)
+                ?.takeIf { it.tracks.isNotEmpty() }
+                ?.toParsedImport(ImportSource.YANDEX_MUSIC)
+                ?: throw LinkImportException(App.string(R.string.msg_couldnt_read_link))
             null -> throw LinkImportException(App.string(R.string.s3_link_paste_supported))
         }
     }

@@ -14,9 +14,13 @@ import com.mochyy.mochymusic.constants.AppleMusicSyncLikesKey
 import com.mochyy.mochymusic.constants.AppleMusicSyncPlaylistsKey
 import com.mochyy.mochymusic.constants.LastAppleMusicSyncKey
 import com.mochyy.mochymusic.constants.LastNavidromeSyncKey
+import com.mochyy.mochymusic.constants.LastYandexMusicSyncKey
 import com.mochyy.mochymusic.constants.NavidromeSyncHistoryKey
 import com.mochyy.mochymusic.constants.NavidromeSyncLikesKey
 import com.mochyy.mochymusic.constants.NavidromeSyncPlaylistsKey
+import com.mochyy.mochymusic.constants.YandexMusicSyncHistoryKey
+import com.mochyy.mochymusic.constants.YandexMusicSyncLikesKey
+import com.mochyy.mochymusic.constants.YandexMusicSyncPlaylistsKey
 import com.mochyy.mochymusic.constants.keepOtherImportsOutKey
 import com.mochyy.mochymusic.db.MusicDatabase
 import com.mochyy.mochymusic.db.entities.Event
@@ -110,6 +114,12 @@ class ServiceSyncEngine @Inject constructor(
             syncLikes = NavidromeSyncLikesKey,
             syncPlaylists = NavidromeSyncPlaylistsKey,
             lastSync = LastNavidromeSyncKey,
+        )
+        ServiceIds.YANDEX_MUSIC -> ServicePrefKeys(
+            syncHistory = YandexMusicSyncHistoryKey,
+            syncLikes = YandexMusicSyncLikesKey,
+            syncPlaylists = YandexMusicSyncPlaylistsKey,
+            lastSync = LastYandexMusicSyncKey,
         )
         else -> ServicePrefKeys(
             syncHistory = AppleMusicSyncHistoryKey,
@@ -618,6 +628,7 @@ class ServiceSyncEngine @Inject constructor(
         ServiceIds.SPOTIFY -> ImportSource.SPOTIFY
         ServiceIds.APPLE_MUSIC -> ImportSource.APPLE_MUSIC
         ServiceIds.NAVIDROME -> ImportSource.NAVIDROME
+        ServiceIds.YANDEX_MUSIC -> ImportSource.YANDEX_MUSIC
         else -> ImportSource.OTHER
     }
 
@@ -625,6 +636,7 @@ class ServiceSyncEngine @Inject constructor(
         ImportSource.SPOTIFY.key -> ServiceIds.SPOTIFY
         ImportSource.APPLE_MUSIC.key -> ServiceIds.APPLE_MUSIC
         ImportSource.NAVIDROME.key -> ServiceIds.NAVIDROME
+        ImportSource.YANDEX_MUSIC.key -> ServiceIds.YANDEX_MUSIC
         else -> null
     }
 
@@ -647,7 +659,7 @@ class ServiceSyncEngine @Inject constructor(
     companion object {
         private const val AUTO_SYNC_COOLDOWN_MS = 5L * 60 * 1000
         private const val MATCH_CONCURRENCY = 6
-        private val SupportedServices = listOf(ServiceIds.APPLE_MUSIC, ServiceIds.NAVIDROME)
+        private val SupportedServices = listOf(ServiceIds.YANDEX_MUSIC, ServiceIds.APPLE_MUSIC, ServiceIds.NAVIDROME)
 
         fun from(context: Context): ServiceSyncEngine? = runCatching {
             EntryPointAccessors.fromApplication(context.applicationContext, Accessor::class.java).serviceSyncEngine()

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original vector service tile for Yandex Music integration in Yachy Music (not an official Yandex trademark). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="#FFCC00"
+        android:pathData="M0,0h48v48h-48z" />
+    <!-- Subtle sound wave rings -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#221900"
+        android:strokeAlpha="0.22"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:pathData="M11,16C15.5,11.5 22,10 28.5,11.5" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#221900"
+        android:strokeAlpha="0.22"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:pathData="M37,32C32.5,36.5 26,38 19.5,36.5" />
+    <!-- Crisp musical wave emblem -->
+    <path
+        android:fillColor="#171717"
+        android:pathData="M21,15L33,12.5V28.5C33,31.5 30.5,34 27.5,34C24.5,34 22,31.5 22,28.5C22,25.5 24.5,23 27.5,23C28.5,23 29.5,23.3 30.3,23.8V17.4L23.7,18.8V31.5C23.7,34.5 21.2,37 18.2,37C15.2,37 12.7,34.5 12.7,31.5C12.7,28.5 15.2,26 18.2,26C19.2,26 20.2,26.3 21,26.8V15Z" />
+</vector>

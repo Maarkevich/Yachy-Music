@@ -1,1 +1,1 @@
-A Material 3 YouTube Music client for Android
+Open-source Android music player based on Mochy Music with Yandex Music

@@ -1,4 +1,6 @@
 // App.kt
+// Yachy Music — started life as a fork of Mochy Music by realidkroo (https://github.com/realidkroo/mochy-music).
+// Licensed under GNU GPL-3.0; original Mochy, ViviMusic, and Metrolist credits remain intact.
 
 package com.mochyy.mochymusic
 

@@ -510,7 +510,13 @@ fun OnlineSearchResult(
                                     artworkUrl = artist.artworkUrl,
                                     circle = true,
                                     shareUrl = artist.shareUrl,
-                                    onClick = { submit(artist.name) },
+                                    onClick = {
+                                        if (viewModel.activeServiceId == com.mochyy.mochymusic.module.ServiceIds.YANDEX_MUSIC) {
+                                            navController.navigate("artist/${com.mochyy.mochymusic.module.yandexmusic.YandexCatalogRepository.ARTIST_PREFIX}${artist.id}")
+                                        } else {
+                                            submit(artist.name)
+                                        }
+                                    },
                                     onRadio = { viewModel.startArtistRadio(artist, playerConnection) },
                                     onCopyLink = { url ->
                                         if (ServiceLinkResolver.copyToClipboard(recentContext, artist.name, url)) {
@@ -539,7 +545,13 @@ fun OnlineSearchResult(
                                     artworkUrl = album.artworkUrl,
                                     circle = false,
                                     shareUrl = album.shareUrl,
-                                    onClick = { submit("${album.name} ${album.artist}".trim()) },
+                                    onClick = {
+                                        if (viewModel.activeServiceId == com.mochyy.mochymusic.module.ServiceIds.YANDEX_MUSIC) {
+                                            navController.navigate("album/${com.mochyy.mochymusic.module.yandexmusic.YandexCatalogRepository.ALBUM_PREFIX}${album.id}")
+                                        } else {
+                                            submit("${album.name} ${album.artist}".trim())
+                                        }
+                                    },
                                     onCopyLink = { url ->
                                         if (ServiceLinkResolver.copyToClipboard(recentContext, album.name, url)) {
                                             TopToaster.show(
@@ -567,12 +579,17 @@ fun OnlineSearchResult(
                                     circle = false,
                                     shareUrl = playlist.shareUrl,
                                     onClick = {
-                                        playlist.shareUrl?.let { url ->
-                                            if (ServiceLinkResolver.copyToClipboard(recentContext, playlist.name, url)) {
-                                                TopToaster.show(
-                                                    recentContext.getString(R.string.song_share_service_link_copied, activeServiceName),
-                                                    thumbnail = playlist.artworkUrl,
-                                                )
+                                        if (viewModel.activeServiceId == com.mochyy.mochymusic.module.ServiceIds.YANDEX_MUSIC) {
+                                            val encoded = android.net.Uri.encode("${com.mochyy.mochymusic.module.yandexmusic.YandexCatalogRepository.PLAYLIST_PREFIX}${playlist.id}")
+                                            navController.navigate("online_playlist/$encoded")
+                                        } else {
+                                            playlist.shareUrl?.let { url ->
+                                                if (ServiceLinkResolver.copyToClipboard(recentContext, playlist.name, url)) {
+                                                    TopToaster.show(
+                                                        recentContext.getString(R.string.song_share_service_link_copied, activeServiceName),
+                                                        thumbnail = playlist.artworkUrl,
+                                                    )
+                                                }
                                             }
                                         }
                                     },

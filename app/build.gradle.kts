@@ -1,3 +1,4 @@
+// Yachy Music — built on top of Mochy Music by realidkroo (https://github.com/realidkroo/mochy-music), GPL-3.0.
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import com.android.build.api.dsl.ApplicationExtension
 import java.util.Properties
@@ -492,6 +493,7 @@ dependencies {
     implementation(project(":modules:pack"))
     implementation(project(":modules:monochrome"))
     implementation(project(":modules:jiosaavn"))
+    implementation(project(":modules:yandexmusic"))
     implementation(project(":modules:bridge"))
 
 

@@ -94,6 +94,7 @@ object QueueRecommendations {
         ServiceIds.SPOTIFY -> ImportSource.SPOTIFY
         ServiceIds.APPLE_MUSIC -> ImportSource.APPLE_MUSIC
         ServiceIds.NAVIDROME -> ImportSource.NAVIDROME
+        ServiceIds.YANDEX_MUSIC -> ImportSource.YANDEX_MUSIC
         else -> ImportSource.OTHER
     }
 

@@ -66,6 +66,7 @@ object GraphMigration {
         SlotItems.Catalog -> prefs[YtmSyncKey] ?: true
         ServiceIds.APPLE_MUSIC -> prefs[AppleMusicAutoSyncKey] ?: true
         ServiceIds.NAVIDROME -> prefs[NavidromeAutoSyncKey] ?: true
+        ServiceIds.YANDEX_MUSIC -> prefs[YandexMusicAutoSyncKey] ?: true
         else -> true
     }
 

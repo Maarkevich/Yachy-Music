@@ -380,6 +380,44 @@ class ModulesViewModel @Inject constructor(
         return state
     }
 
+    /** Step 1 of Yandex ID OAuth 2.0 Device Flow. */
+    suspend fun startYandexDeviceAuth(): Result<com.mochyy.mochymusic.module.yandexmusic.YandexDeviceCode> {
+        val mod = registry.module(com.mochyy.mochymusic.module.ServiceIds.YANDEX_MUSIC)
+            as? com.mochyy.mochymusic.module.yandexmusic.YandexMusicModule
+            ?: return Result.failure(IllegalStateException("Yandex Music module is not available"))
+        return withContext(Dispatchers.IO) { mod.startDeviceAuth() }
+    }
+
+    /** Step 2 of Yandex ID OAuth 2.0 Device Flow: polls oauth.yandex.ru/token once. */
+    suspend fun pollYandexDeviceAuth(
+        deviceCode: String,
+    ): com.mochyy.mochymusic.module.yandexmusic.YandexDevicePollResult {
+        val id = com.mochyy.mochymusic.module.ServiceIds.YANDEX_MUSIC
+        val mod = registry.module(id) as? com.mochyy.mochymusic.module.yandexmusic.YandexMusicModule
+            ?: return com.mochyy.mochymusic.module.yandexmusic.YandexDevicePollResult.Error("Yandex Music module unavailable")
+        val result = withContext(Dispatchers.IO) { mod.pollDeviceAuth(deviceCode) }
+        if (result is com.mochyy.mochymusic.module.yandexmusic.YandexDevicePollResult.Authorized) {
+            modules.setEnabled(id, true)
+            com.mochyy.mochymusic.backend.ServiceIntegrationBackend.notifyAccountChanged()
+        }
+        return result
+    }
+
+    /** Connects Yandex Music using an already-issued Yandex OAuth token (never a password). */
+    suspend fun connectYandexWithToken(token: String): AccountState {
+        val id = com.mochyy.mochymusic.module.ServiceIds.YANDEX_MUSIC
+        val mod = registry.module(id) as? com.mochyy.mochymusic.module.yandexmusic.YandexMusicModule
+            ?: return AccountState.Expired("Yandex Music module unavailable")
+        val state = withContext(Dispatchers.IO) { mod.signInWithOAuthToken(token) }
+        if (state is AccountState.SignedIn) {
+            modules.setEnabled(id, true)
+        } else {
+            modules.refresh()
+        }
+        com.mochyy.mochymusic.backend.ServiceIntegrationBackend.notifyAccountChanged()
+        return state
+    }
+
     /** what the import's musickit probe read off music.apple.com: the same two tokens the web player sends as headers */
     fun onApplePageProbe(id: String, raw: String?, onDone: (AccountState) -> Unit) {
         if (raw.isNullOrBlank() || raw == "null") return

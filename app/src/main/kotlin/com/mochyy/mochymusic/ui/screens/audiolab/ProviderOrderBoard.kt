@@ -515,6 +515,12 @@ internal fun formatTags(id: String, slot: Slot, picked: String?, pickedLabel: St
             else -> listOf("FLAC", "LOSSLESS")
         }
         ServiceIds.APPLE_MUSIC -> if (picked == "he64") listOf("HE-AAC", "64 KBPS") else listOf("AAC", "256 KBPS")
+        ServiceIds.YANDEX_MUSIC -> when (picked) {
+            "lossless" -> listOf("FLAC", "LOSSLESS")
+            "high" -> listOf("MP3", "320 KBPS")
+            "standard" -> listOf("MP3", "192 KBPS")
+            else -> listOf("AUTO", "YANDEX")
+        }
         JioSaavnModule.Id -> listOf("AAC", "${picked ?: JioSaavnModule.Option320} KBPS")
         else -> {
             if (pickedLabel.isNullOrBlank()) {

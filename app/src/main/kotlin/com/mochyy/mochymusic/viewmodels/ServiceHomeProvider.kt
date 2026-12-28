@@ -71,16 +71,19 @@ object ServiceHomeProvider {
         matcher: TrackMatcher?,
         unknownArtist: String,
     ): SongItem {
-        val matched = if (matcher != null && CatalogBackend.isAvailable.value) {
-            runCatching { matcher.match(track.toImportedTrack()) }.getOrNull()
-        } else {
-            null
-        }
-        if (matched != null) {
-            return matched.copy(
-                thumbnail = matched.thumbnail.ifBlank { track.artworkUrl.orEmpty() },
-                externalShareUrl = track.shareUrl ?: matched.externalShareUrl,
-            )
+        // Yandex Music plays natively via YandexStreamResolver without fuzzy YouTube matching
+        if (serviceId != ServiceIds.YANDEX_MUSIC) {
+            val matched = if (matcher != null && CatalogBackend.isAvailable.value) {
+                runCatching { matcher.match(track.toImportedTrack()) }.getOrNull()
+            } else {
+                null
+            }
+            if (matched != null) {
+                return matched.copy(
+                    thumbnail = matched.thumbnail.ifBlank { track.artworkUrl.orEmpty() },
+                    externalShareUrl = track.shareUrl ?: matched.externalShareUrl,
+                )
+            }
         }
         val syntheticId = "svc:$serviceId:${track.id ?: "${track.title}_${track.artist}".hashCode()}"
         val artistRefs = track.artist
@@ -116,6 +119,7 @@ object ServiceHomeProvider {
             ServiceIds.SPOTIFY -> ImportSource.SPOTIFY
             ServiceIds.APPLE_MUSIC -> ImportSource.APPLE_MUSIC
             ServiceIds.NAVIDROME -> ImportSource.NAVIDROME
+            ServiceIds.YANDEX_MUSIC -> ImportSource.YANDEX_MUSIC
             else -> ImportSource.OTHER
         }
         val matcher = if (CatalogBackend.isAvailable.value) {

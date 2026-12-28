@@ -22,6 +22,7 @@ import com.mochyy.mochymusic.module.SourceStream
 import com.mochyy.mochymusic.module.StreamFormat
 import com.mochyy.mochymusic.module.TrackQuery
 import com.mochyy.mochymusic.module.monochrome.MonochromeModule
+import com.mochyy.mochymusic.module.yandexmusic.YandexMusicModule
 import com.mochyy.mochymusic.modules.graph.AppRoutes
 import com.mochyy.mochymusic.modules.graph.ProviderStats
 import com.mochyy.mochymusic.modules.graph.Slot
@@ -117,15 +118,15 @@ class SourceModules @Inject constructor(
     fun isUsableForStream(id: String): Boolean = isUsable(id) && !AppRoutes.isPaused(Slot.Stream, id)
 
     /** whether [id] can give a download: active catalog pack when available, or a module when on and signed in */
-    fun isUsableForDownload(id: String): Boolean = (id == YouTubeId && CatalogBackend.isAvailable.value) ||
-        ((module(id) as? WebModule)?.manifest?.allowDownloads != false && isUsable(id))
+    fun isUsableForDownload(id: String): Boolean = id != ServiceIds.YANDEX_MUSIC && ((id == YouTubeId && CatalogBackend.isAvailable.value) ||
+        ((module(id) as? WebModule)?.manifest?.allowDownloads != false && isUsable(id)))
 
     internal fun searchable(): List<Pair<String, String>> {
         if (com.mochyy.mochymusic.utils.OfflineMode.isOn || !AppRoutes.isLive(Slot.Search)) return emptyList()
         if (!AppRoutes.isLive(Slot.Stream)) return emptyList()
         return entries.value.mapNotNull { entry ->
             val source = entry.module
-            val catalog = source is MonochromeModule || source is JioSaavnModule || (source is WebModule && source.manifest.playsSongs)
+            val catalog = source is YandexMusicModule || source is MonochromeModule || source is JioSaavnModule || (source is WebModule && source.manifest.playsSongs)
             if (entry.enabled && catalog && !AppRoutes.isPaused(Slot.Search, entry.id) &&
                 !AppRoutes.isPaused(Slot.Stream, entry.id)) entry.id to source.info.name else null
         }
@@ -146,15 +147,24 @@ class SourceModules @Inject constructor(
         val source = module(id) ?: return emptyList()
         val tracks = when (source) {
             is WebModule -> return source.search(query, playbackPicks(id, source), page)
+            is YandexMusicModule -> source.searchCatalog(query)
             is MonochromeModule -> source.searchCatalog(query)
             is JioSaavnModule -> source.searchCatalog(query)
             else -> return emptyList()
         }
-        return tracks.map { ProviderRow(it, if (source is MonochromeModule) "FLAC" else "AAC", null, null, false) }
+        val badge = when (source) {
+            is YandexMusicModule -> "Яндекс"
+            is MonochromeModule -> "FLAC"
+            else -> "AAC"
+        }
+        return tracks.map { ProviderRow(it, badge, null, null, false) }
     }
 
     internal suspend fun exact(mediaId: String, track: TrackQuery, download: Boolean = false): Route.Module? {
-        val (id, row) = ProviderCatalog.parse(mediaId) ?: return null
+        val (id, row) = ProviderCatalog.parse(mediaId) ?: run {
+            val prefix = "svc:${ServiceIds.YANDEX_MUSIC}:"
+            if (mediaId.startsWith(prefix)) ServiceIds.YANDEX_MUSIC to mediaId.removePrefix(prefix) else null
+        } ?: return null
         val source = module(id) ?: return null
         if (download) {
             if (!isUsableForDownload(id) || AppRoutes.isPaused(Slot.Download, id)) return null
@@ -163,6 +173,7 @@ class SourceModules @Inject constructor(
         val request = resolveScope.async {
             when (source) {
                 is WebModule -> source.exact(row, track, picks)
+                is YandexMusicModule -> source.resolveExactTrack(row, track, picks)
                 is MonochromeModule -> source.catalogStream(CatalogTrack(row, track.title, track.artists.joinToString(),
                     track.album, track.durationMs, track.isrc), track)
                 is JioSaavnModule -> source.catalogStream(row, track, picks)
@@ -391,6 +402,6 @@ class SourceModules @Inject constructor(
         /** youtube music in the provider order: not a module, and needs no account */
         const val YouTubeId = "youtube"
         // modules added later (jiosaavn, link modules) aren't listed: refresh slots them in just ahead of youtube, where they get asked
-        private val KnownOrder = listOf(MonochromeModule.Id, ServiceIds.NAVIDROME, ServiceIds.APPLE_MUSIC, YouTubeId)
+        private val KnownOrder = listOf(ServiceIds.YANDEX_MUSIC, MonochromeModule.Id, ServiceIds.NAVIDROME, ServiceIds.APPLE_MUSIC, YouTubeId)
     }
 }

@@ -37,6 +37,9 @@ import com.mochyy.mochymusic.constants.AppleMusicSyncPlaylistsKey
 import com.mochyy.mochymusic.constants.NavidromeSyncHistoryKey
 import com.mochyy.mochymusic.constants.NavidromeSyncLikesKey
 import com.mochyy.mochymusic.constants.NavidromeSyncPlaylistsKey
+import com.mochyy.mochymusic.constants.YandexMusicSyncHistoryKey
+import com.mochyy.mochymusic.constants.YandexMusicSyncLikesKey
+import com.mochyy.mochymusic.constants.YandexMusicSyncPlaylistsKey
 import com.mochyy.mochymusic.module.ServiceIds
 import com.mochyy.mochymusic.modules.graph.Slot
 import com.mochyy.mochymusic.modules.graph.SlotRows
@@ -49,6 +52,7 @@ import com.mochyy.mochymusic.ui.screens.settings.integrations.discord.DiscordCar
 import com.mochyy.mochymusic.ui.screens.settings.integrations.discord.DiscordColors
 import com.mochyy.mochymusic.ui.screens.settings.integrations.discord.DiscordSectionTitle
 import com.mochyy.mochymusic.ui.screens.settings.integrations.navidrome.NavidromeSignInForm
+import com.mochyy.mochymusic.ui.screens.settings.integrations.yandex.YandexSignInForm
 import com.mochyy.mochymusic.ui.theme.CircleShape
 import com.mochyy.mochymusic.utils.rememberPreference
 import com.mochyy.mochymusic.viewmodels.AppManagerViewModel
@@ -81,9 +85,11 @@ fun IntegrationManageScreen(
         navController = navController,
         showLinkPaste = serviceId != ServiceIds.NAVIDROME,
         syncs = syncs,
-        customSignInContent = if (serviceId == ServiceIds.NAVIDROME) {
-            { onConnected -> NavidromeSignInForm(navController, modulesViewModel, onConnected) }
-        } else null,
+        customSignInContent = when (serviceId) {
+            ServiceIds.NAVIDROME -> { onConnected -> NavidromeSignInForm(navController, modulesViewModel, onConnected) }
+            ServiceIds.YANDEX_MUSIC -> { onConnected -> YandexSignInForm(navController, modulesViewModel, onConnected) }
+            else -> null
+        },
         extraContent = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 UsedIn(serviceId, slots) { slot -> navController.navigate(appManagerRoute(slot)) }
@@ -146,6 +152,7 @@ private fun SyncSwitch(title: String, key: Preferences.Key<Boolean>) {
 private fun syncKeysOf(serviceId: String): List<Preferences.Key<Boolean>>? = when (serviceId) {
     ServiceIds.APPLE_MUSIC -> listOf(AppleMusicSyncLikesKey, AppleMusicSyncPlaylistsKey, AppleMusicSyncHistoryKey)
     ServiceIds.NAVIDROME -> listOf(NavidromeSyncLikesKey, NavidromeSyncPlaylistsKey, NavidromeSyncHistoryKey)
+    ServiceIds.YANDEX_MUSIC -> listOf(YandexMusicSyncLikesKey, YandexMusicSyncPlaylistsKey, YandexMusicSyncHistoryKey)
     else -> null
 }
 
@@ -153,6 +160,7 @@ private fun subtitleOf(serviceId: String): Int = when (serviceId) {
     ServiceIds.APPLE_MUSIC -> R.string.apple_integration_subtitle
     ServiceIds.SPOTIFY -> R.string.spotify_integration_subtitle
     ServiceIds.NAVIDROME -> R.string.navidrome_integration_subtitle
+    ServiceIds.YANDEX_MUSIC -> R.string.yandex_integration_subtitle
     else -> R.string.integration_module_subtitle
 }
 
@@ -161,5 +169,6 @@ private fun tintOf(serviceId: String): Color = when (serviceId) {
     ServiceIds.APPLE_MUSIC -> Color(0xFFFA233B)
     ServiceIds.SPOTIFY -> Color(0xFF1DB954)
     ServiceIds.NAVIDROME -> Color(0xFF0084FF)
+    ServiceIds.YANDEX_MUSIC -> Color(0xFFFFCC00)
     else -> Color(0xFF3A3A40)
 }

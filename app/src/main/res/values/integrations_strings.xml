@@ -141,4 +141,24 @@
     <string name="import_sync_keep_out_body">Songs, likes and playlists from your other imports stay in Mochy only, so your library will get more confusing.</string>
     <string name="import_sync_accept_phrase">i agree and i will accept the imports</string>
     <string name="import_sync_keep_out_phrase">i agree and i will accept the confusion</string>
+
+    <!-- Yandex Music Integration -->
+    <string name="yandex_music_name">Yandex Music</string>
+    <string name="yandex_integration_subtitle">Library, My Wave, search &amp; lyrics</string>
+    <string name="yandex_sign_in_title">Sign in with Yandex ID</string>
+    <string name="yandex_sign_in_desc">Confirm sign-in in your browser using a one-time code. Your Yandex password never enters Yachy Music. An active Yandex Plus subscription is required for full playback.</string>
+    <string name="yandex_sign_in_button">Sign in with Yandex ID</string>
+    <string name="yandex_requesting_code">Requesting Yandex ID code…</string>
+    <string name="yandex_enter_code_label">Enter this code on Yandex ID:</string>
+    <string name="yandex_open_browser">Open browser</string>
+    <string name="yandex_copy_code">Copy code</string>
+    <string name="yandex_code_copied">Code copied to clipboard</string>
+    <string name="yandex_auth_waiting">Waiting for confirmation in browser…</string>
+    <string name="yandex_auth_expired">Code expired. Tap Sign in to request a new code.</string>
+    <string name="yandex_auth_denied">Access was declined in Yandex ID.</string>
+    <string name="yandex_auth_failed">Could not connect to Yandex Music. Please try again.</string>
+    <string name="yandex_use_token_option">Already have a Yandex OAuth token? Paste token</string>
+    <string name="yandex_hide_token_option">Hide token input</string>
+    <string name="yandex_token_hint">Paste Yandex OAuth token…</string>
+    <string name="yandex_token_connect_button">Connect with token</string>
 </resources>

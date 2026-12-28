@@ -362,6 +362,7 @@ private fun ProviderOrderSection(
 internal fun providerLogo(id: String): Int? = when (id) {
     ServiceIds.APPLE_MUSIC -> R.drawable.provider_apple_music
     ServiceIds.NAVIDROME -> R.drawable.provider_navidrome
+    ServiceIds.YANDEX_MUSIC -> R.drawable.provider_yandex_music
     MonochromeModule.Id -> R.drawable.provider_monochrome
     SourceModules.YouTubeId -> R.drawable.provider_youtube_music
     else -> null

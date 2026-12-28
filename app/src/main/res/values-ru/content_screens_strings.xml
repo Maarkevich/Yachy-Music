@@ -2,9 +2,10 @@
 <resources>
     <!-- About Sheet -->
     <string name="about_app">О приложении</string>
-    <string name="about_mochy_music_version">Mochy Music | %1$s</string>
-    <string name="about_app_description">Mochy Music - музыкальное приложение,\nи довольно классное.</string>
+    <string name="about_mochy_music_version">Yachy Music | %1$s</string>
+    <string name="about_app_description">Yachy Music — независимый open-source форк Mochy Music (github.com/realidkroo/mochy-music) с интеграцией Яндекс Музыки. Не аффилирован с Яндексом и не одобрен им.</string>
     <string name="about_actions">Действия</string>
+    <string name="about_yachy_github">Yachy Music на GitHub \u2192</string>
     <string name="about_support_me">Поддержите меня, пожалуйста :3 \u2192</string>
     <string name="about_github">Mochy Music на GitHub \u2192</string>
     <string name="about_meet_lead_dev">Главный разработчик</string>

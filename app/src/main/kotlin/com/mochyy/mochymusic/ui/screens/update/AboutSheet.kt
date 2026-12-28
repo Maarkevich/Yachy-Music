@@ -131,6 +131,12 @@ private val LeadDevs =
 private val BaseCredits =
     listOf(
         CreditEntry(
+            name = "Mochy Music (realidkroo)",
+            subtitle = "Forked from Mochy Music — the open-source foundation of Yachy Music",
+            githubUser = "realidkroo",
+            url = "https://github.com/realidkroo/mochy-music",
+        ),
+        CreditEntry(
             name = "vivizzz007",
             subtitle = "Vivimusic dev, The base of this app",
             githubUser = "vivizzz007",
@@ -490,7 +496,7 @@ private fun ColumnScope.AboutSheetContent(
     Box(Modifier.fillMaxWidth()) {
         // zero-size layout places the spinning ring behind the top icon without pushing the column down
         VersionRing(
-            text = "MOCHY $installed",
+            text = "YACHY $installed",
             scrollProgress = { scrollState.value / ringScrollRangePx },
             modifier =
                 Modifier
@@ -578,6 +584,10 @@ private fun ColumnScope.AboutSheetContent(
             SectionHeader(stringResource(R.string.about_actions))
             Spacer(Modifier.height(8.dp))
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                AboutPillRow(
+                    text = stringResource(R.string.about_yachy_github),
+                    onClick = { context.openUrl("https://github.com/Maarkevich/Yachy-Music") },
+                )
                 AboutPillRow(
                     text = stringResource(R.string.about_support_me),
                     onClick = { popup.showSupportSheet() },

@@ -62,6 +62,7 @@ docs/*
 !docs/modules/
 !docs/.well-known/
 !docs/privacy.html
+!docs/*.md
 
 # Logs, crash dumps & API response dumps
 *.log

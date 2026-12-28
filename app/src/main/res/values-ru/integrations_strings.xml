@@ -127,4 +127,24 @@
     <string name="integration_used_in">Используется в</string>
     <string name="integration_what_syncs">Что синхронизируется</string>
     <string name="integration_module_subtitle">Аккаунт, библиотека и синхронизация</string>
+
+    <!-- Yandex Music Integration -->
+    <string name="yandex_music_name">Яндекс Музыка</string>
+    <string name="yandex_integration_subtitle">Библиотека, Моя волна, поиск и тексты</string>
+    <string name="yandex_sign_in_title">Вход через Яндекс ID</string>
+    <string name="yandex_sign_in_desc">Подтвердите вход в браузере по одноразовому коду. Пароль от Яндекса никогда не вводится в Yachy Music. Для полного воспроизведения нужна активная подписка Яндекс Плюс.</string>
+    <string name="yandex_sign_in_button">Войти через Яндекс ID</string>
+    <string name="yandex_requesting_code">Запрос кода Яндекс ID…</string>
+    <string name="yandex_enter_code_label">Введите этот код на странице Яндекс ID:</string>
+    <string name="yandex_open_browser">Открыть браузер</string>
+    <string name="yandex_copy_code">Скопировать код</string>
+    <string name="yandex_code_copied">Код скопирован в буфер обмена</string>
+    <string name="yandex_auth_waiting">Ожидание подтверждения в браузере…</string>
+    <string name="yandex_auth_expired">Срок действия кода истёк. Нажмите «Войти», чтобы получить новый код.</string>
+    <string name="yandex_auth_denied">Доступ отклонён в Яндекс ID.</string>
+    <string name="yandex_auth_failed">Не удалось подключиться к Яндекс Музыке. Попробуйте ещё раз.</string>
+    <string name="yandex_use_token_option">Уже есть OAuth-токен Яндекса? Вставить вручную</string>
+    <string name="yandex_hide_token_option">Скрыть ввод токена</string>
+    <string name="yandex_token_hint">Вставьте OAuth-токен Яндекса…</string>
+    <string name="yandex_token_connect_button">Подключить по токену</string>
 </resources>

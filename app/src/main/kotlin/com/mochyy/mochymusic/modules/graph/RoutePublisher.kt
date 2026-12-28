@@ -26,6 +26,7 @@ object RoutePublisher {
 
     fun publish(list: List<ModuleEntry>, plan: RoutePlan) {
         val active = list.filter { it.active }
+        CatalogBackend.yandexProvider = list.firstNotNullOfOrNull { it.module as? com.mochyy.mochymusic.module.yandexmusic.YandexMusicModule }
         val catalogEntry = activeCatalogEntry(active, plan)
         CatalogBackend.setActive(catalogEntry?.second, catalogEntry?.first?.picks.orEmpty())
         publishLyrics(active, plan)

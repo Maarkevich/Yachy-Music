@@ -74,6 +74,9 @@ object CatalogBackend {
     @Volatile
     private var activeModule: CatalogModule? = null
 
+    @Volatile
+    var yandexProvider: com.mochyy.mochymusic.module.yandexmusic.YandexMusicModule? = null
+
     private val _isAvailable = MutableStateFlow(false)
     val isAvailable: StateFlow<Boolean> = _isAvailable.asStateFlow()
 
@@ -320,8 +323,14 @@ object CatalogBackend {
 
     // ---- entities ----
 
-    suspend fun artist(browseId: String): Result<ArtistPage> =
-        withBackendNonNull { it.artist(browseId) }
+    suspend fun artist(browseId: String): Result<ArtistPage> {
+        if (browseId.startsWith(com.mochyy.mochymusic.module.yandexmusic.YandexCatalogRepository.ARTIST_PREFIX)) {
+            if (offline) return Result.failure(OfflineModeException())
+            val ym = yandexProvider ?: return Result.failure(NoBackendInstalledException("Yandex Music module unavailable"))
+            return runCatching { ym.loadArtistPage(browseId) ?: throw NoPackAnswerException() }
+        }
+        return withBackendNonNull { it.artist(browseId) }
+    }
 
     suspend fun artistItems(endpoint: BrowseEndpoint): Result<ArtistItemsPage> =
         withBackendNonNull { it.artistItems(endpoint) }
@@ -329,14 +338,26 @@ object CatalogBackend {
     suspend fun artistItemsContinuation(continuation: String): Result<ArtistItemsContinuationPage> =
         withBackendNonNull { it.artistItemsContinuation(continuation) }
 
-    suspend fun album(browseId: String, withSongs: Boolean = true): Result<AlbumPage> =
-        withBackendNonNull { it.album(browseId, withSongs) }
+    suspend fun album(browseId: String, withSongs: Boolean = true): Result<AlbumPage> {
+        if (browseId.startsWith(com.mochyy.mochymusic.module.yandexmusic.YandexCatalogRepository.ALBUM_PREFIX)) {
+            if (offline) return Result.failure(OfflineModeException())
+            val ym = yandexProvider ?: return Result.failure(NoBackendInstalledException("Yandex Music module unavailable"))
+            return runCatching { ym.loadAlbumPage(browseId) ?: throw NoPackAnswerException() }
+        }
+        return withBackendNonNull { it.album(browseId, withSongs) }
+    }
 
     suspend fun albumSongs(playlistId: String): Result<List<SongItem>> =
         withBackend { it.albumSongs(playlistId) }
 
-    suspend fun playlist(playlistId: String): Result<PlaylistPage> =
-        withBackendNonNull { it.playlist(playlistId) }
+    suspend fun playlist(playlistId: String): Result<PlaylistPage> {
+        if (playlistId.startsWith(com.mochyy.mochymusic.module.yandexmusic.YandexCatalogRepository.PLAYLIST_PREFIX)) {
+            if (offline) return Result.failure(OfflineModeException())
+            val ym = yandexProvider ?: return Result.failure(NoBackendInstalledException("Yandex Music module unavailable"))
+            return runCatching { ym.loadPlaylistPage(playlistId) ?: throw NoPackAnswerException() }
+        }
+        return withBackendNonNull { it.playlist(playlistId) }
+    }
 
     suspend fun playlistContinuation(continuation: String): Result<PlaylistContinuationPage> =
         withBackendNonNull { it.playlistContinuation(continuation) }

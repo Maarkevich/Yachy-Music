@@ -34,6 +34,7 @@ import com.mochyy.mochymusic.viewmodels.ModulesViewModel
 const val IntegrationsRoute = "integrations_settings"
 
 // brand tile colours so round logos read as crisp tiles
+private val YandexMusicYellow = Color(0xFFFFCC00)
 private val YouTubeMusicRed = Color(0xFFFF0000)
 // the music accounts row has no one brand, so its node mark sits on the graph's account red
 private val MusicAccountsTile = Color(0xFFB5523B)
@@ -55,11 +56,28 @@ fun IntegrationsScreen(navController: NavController, modules: ModulesViewModel =
         stringResource(R.string.module_youtube_desc)
     }
 
+    val yandexEntry = remember(entries) {
+        entries.firstOrNull { it.id == com.mochyy.mochymusic.module.ServiceIds.YANDEX_MUSIC }
+    }
+    val yandexDesc = when (val acc = yandexEntry?.account) {
+        is com.mochyy.mochymusic.module.AccountState.SignedIn ->
+            stringResource(R.string.integration_connected_as, acc.label)
+        is com.mochyy.mochymusic.module.AccountState.Expired -> acc.reason
+        else -> stringResource(R.string.yandex_integration_subtitle)
+    }
+
     SubSettingsScaffold(
         title = stringResource(R.string.integrations),
         onBack = { navController.navigateUp() },
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            IntegrationRow(
+                name = stringResource(R.string.yandex_music_name),
+                description = yandexDesc,
+                icon = R.drawable.provider_yandex_music,
+                iconBackground = YandexMusicYellow,
+                onClick = { navController.navigate(integrationManageRoute(com.mochyy.mochymusic.module.ServiceIds.YANDEX_MUSIC)) },
+            )
             if (hasCatalog) {
                 IntegrationRow(
                     name = stringResource(R.string.module_youtube_name),
