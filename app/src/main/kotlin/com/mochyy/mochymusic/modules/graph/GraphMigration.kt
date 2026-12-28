@@ -15,6 +15,7 @@ import com.mochyy.mochymusic.constants.NavidromeAutoSyncKey
 import com.mochyy.mochymusic.constants.PreferredShareLinkSourceKey
 import com.mochyy.mochymusic.constants.SpotifyCanvasKey
 import com.mochyy.mochymusic.constants.SpotifyClientModeKey
+import com.mochyy.mochymusic.constants.YandexMusicAutoSyncKey
 import com.mochyy.mochymusic.constants.YtmSyncKey
 import com.mochyy.mochymusic.module.ServiceIds
 import com.mochyy.mochymusic.utils.dataStore

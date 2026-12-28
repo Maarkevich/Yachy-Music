@@ -196,6 +196,7 @@ class PlaylistResync @Inject constructor(
         LinkSource.DEEZER -> ImportSource.DEEZER
         LinkSource.YOUTUBE -> ImportSource.YOUTUBE_MUSIC
         LinkSource.SOUNDCLOUD -> ImportSource.SOUNDCLOUD
+        LinkSource.YANDEX_MUSIC -> ImportSource.YANDEX_MUSIC
     }
 
 }
